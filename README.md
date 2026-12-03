@@ -2,7 +2,7 @@
 
 An **MCP server built in n8n** that lets Claude read and register sales leads for **SolNorte**, a fictional solar panel installer in northern Portugal. Claude connects to the server and answers questions about the leads in natural language, using the real data from a Google Sheet.
 
-It reuses the sheet produced by a [lead qualification agent](https://github.com/) built earlier, so the two projects form one flow: the agent collects leads, the MCP server lets a person (or any AI client) work with them.
+It reuses the sheet produced by a [lead qualification agent]([https://github.com/](https://github.com/joaosasantos9-cyber/ai-lead-qualification-agent-n8n)) built earlier, so the two projects form one flow: the agent collects leads, the MCP server lets a person (or any AI client) work with them.
 
 ## What it does
 
