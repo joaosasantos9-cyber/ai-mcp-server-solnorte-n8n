@@ -1,0 +1,234 @@
+{
+  "name": "MCP SolNorte",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "bearerAuth",
+        "path": "solnorte",
+        "instructions": "Servidor da SolNorte, uma instaladora de painéis solares no norte de Portugal. Dá acesso aos leads recolhidos pelo agente de qualificação. Os leads são classificados como quente (quer instalar em 3 meses e tem fatura de 80€ ou mais), morno ou frio (sem prazo ou com prazo superior a 12 meses). Responde sempre em português de Portugal."
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "61b7a71c-8048-4a35-896d-681f3df06617",
+      "name": "Servidor MCP",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "REPLACE_ME",
+          "name": "Token MCP SolNorte"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Lista todos os leads da SolNorte registados na folha de cálculo. Para cada lead devolve: data, contacto, nome, localidade, tipo de imóvel, fatura mensal, prazo, horário de contacto, classificação (quente, morno ou frio) e resumo. Usa esta ferramenta para responder a perguntas sobre os leads, por exemplo quantos há, quais são quentes ou de que localidades são.",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        208
+      ],
+      "id": "78aa4157-3fbe-415e-9643-f3d9d09221a9",
+      "name": "listar_leads",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Regista um novo lead da SolNorte na folha de cálculo. Usa apenas quando o utilizador pedir explicitamente para registar um lead e tiver dado os dados. Nunca inventes dados: se faltar algum, pergunta antes. Classificação: quente (quer instalar em até 3 meses e fatura mensal de 80€ ou mais), frio (sem prazo ou mais de 12 meses) ou morno (restantes casos).",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data": "={{ $now.toFormat('dd/MM/yyyy HH:mm') }}",
+            "contacto": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('contacto', ``, 'string') }}",
+            "nome": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nome', ``, 'string') }}",
+            "localidade": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('localidade', ``, 'string') }}",
+            "tipo_imovel": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('tipo_imovel', ``, 'string') }}",
+            "fatura_mensal": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('fatura_mensal', ``, 'string') }}",
+            "prazo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('prazo', ``, 'string') }}",
+            "horario_contacto": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('horario_contacto', ``, 'string') }}",
+            "classificacao": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('classificacao', ``, 'string') }}",
+            "resumo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('resumo', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contacto",
+              "displayName": "contacto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "localidade",
+              "displayName": "localidade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_imovel",
+              "displayName": "tipo_imovel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fatura_mensal",
+              "displayName": "fatura_mensal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prazo",
+              "displayName": "prazo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "horario_contacto",
+              "displayName": "horario_contacto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "classificacao",
+              "displayName": "classificacao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resumo",
+              "displayName": "resumo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        208
+      ],
+      "id": "ae3c1c93-4450-449c-9a68-4d7183adbca8",
+      "name": "registar_lead",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "listar_leads": {
+      "ai_tool": [
+        [
+          {
+            "node": "Servidor MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "registar_lead": {
+      "ai_tool": [
+        [
+          {
+            "node": "Servidor MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
